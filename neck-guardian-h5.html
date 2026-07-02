@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>颈椎守护计划 H5</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #66717f;
+      --line: #dce4ea;
+      --paper: #f7fafb;
+      --blue: #2157ff;
+      --cyan: #00b8d9;
+      --green: #22a06b;
+      --yellow: #f5b842;
+      --red: #e5484d;
+      --lav: #ece9ff;
+      --card: rgba(255,255,255,.88);
+      --shadow: 0 18px 42px rgba(22, 34, 51, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(33,87,255,.08) 1px, transparent 1px),
+        linear-gradient(rgba(0,184,217,.07) 1px, transparent 1px),
+        var(--paper);
+      background-size: 30px 30px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .app {
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: rgba(247,250,251,.94);
+      box-shadow: 0 0 0 1px rgba(23,33,43,.06);
+      overflow: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(247,250,251,.86);
+      border-bottom: 1px solid rgba(220,228,234,.8);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; }
+    .mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      background: conic-gradient(from 210deg, var(--blue), var(--cyan), var(--green), var(--blue));
+      box-shadow: 0 8px 18px rgba(33,87,255,.25);
+    }
+
+    .nav { display: flex; gap: 6px; }
+    .nav a {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 15px;
+    }
+
+    section { padding: 28px 18px; }
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 26px;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(34,160,107,.18), transparent 28%),
+        linear-gradient(160deg, rgba(255,255,255,.2), rgba(0,184,217,.12));
+    }
+
+    .kicker {
+      width: max-content;
+      max-width: 100%;
+      padding: 6px 9px;
+      color: #0f6b50;
+      background: #dff7ec;
+      border: 1px solid rgba(34,160,107,.25);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(42px, 13vw, 74px);
+      line-height: .93;
+      letter-spacing: 0;
+    }
+    h1 span { display: block; color: var(--blue); }
+    h2 { font-size: 28px; line-height: 1.08; }
+    h3 { font-size: 17px; line-height: 1.25; }
+    p { color: var(--muted); line-height: 1.65; font-size: 15px; }
+
+    .hero-copy { margin-top: 14px; font-size: 17px; color: #344252; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 12px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+    .metric {
+      min-height: 112px;
+      padding: 14px;
+      border: 1px solid rgba(23,33,43,.1);
+      border-radius: 8px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .metric strong {
+      display: block;
+      font-size: 32px;
+      line-height: 1;
+      color: var(--blue);
+    }
+    .metric small { display: block; margin-top: 8px; color: var(--muted); line-height: 1.35; }
+
+    .phone-scene {
+      position: relative;
+      min-height: 230px;
+      margin-top: 18px;
+      border: 1px solid rgba(33,87,255,.16);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #edf7fb);
+      overflow: hidden;
+    }
+    .pulse-line {
+      position: absolute;
+      inset: auto 20px 24px 20px;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, var(--blue) 0 14px, transparent 14px 22px);
+      opacity: .2;
+    }
+    .person-svg { width: 100%; height: 230px; display: block; }
+    .head { transform-origin: 246px 84px; transition: transform .25s ease; }
+    .phone { transform-origin: 312px 150px; animation: floatPhone 2.4s ease-in-out infinite; }
+    @keyframes floatPhone { 50% { transform: translateY(5px) rotate(-2deg); } }
+
+    .section-head { display: grid; gap: 10px; margin-bottom: 18px; }
+    .panel {
+      padding: 16px;
+      border: 1px solid rgba(23,33,43,.1);
+      border-radius: 8px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .panel + .panel { margin-top: 12px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .slider-wrap { display: grid; gap: 14px; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+    }
+    .angle-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .big-num {
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--red);
+    }
+    .unit { font-size: 16px; color: var(--muted); font-weight: 700; }
+    .force-bars { display: grid; gap: 8px; margin-top: 12px; }
+    .bar-row { display: grid; grid-template-columns: 42px 1fr 50px; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+    .bar { height: 12px; border-radius: 4px; background: #e7edf2; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: var(--w); border-radius: 4px; background: var(--c); }
+
+    .data-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .data {
+      padding: 14px;
+      min-height: 126px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .data b { display: block; font-size: 30px; line-height: 1; color: var(--blue); }
+    .data span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.38; color: var(--muted); }
+
+    .quiz { display: grid; gap: 12px; }
+    .q { display: grid; gap: 8px; }
+    .q label { font-size: 14px; font-weight: 800; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .seg input { display: none; }
+    .seg span {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      padding: 8px 5px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 13px;
+      color: #344252;
+    }
+    .seg input:checked + span {
+      color: #fff;
+      border-color: var(--blue);
+      background: var(--blue);
+      box-shadow: 0 10px 20px rgba(33,87,255,.2);
+    }
+
+    .risk-card {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      box-shadow: var(--shadow);
+    }
+    .risk-top { display: flex; justify-content: space-between; gap: 12px; align-items: end; }
+    .risk-score { font-size: 54px; line-height: .9; font-weight: 900; }
+    .risk-level { font-size: 18px; font-weight: 900; text-align: right; }
+    .risk-card p { color: rgba(255,255,255,.86); }
+    .meter { height: 10px; border-radius: 4px; background: rgba(255,255,255,.28); overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 42%; background: #fff; border-radius: 4px; transition: width .25s ease; }
+
+    .plan-grid { display: grid; gap: 10px; }
+    .plan-card {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .day {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      font-weight: 900;
+      background: var(--blue);
+    }
+    .plan-card button, .primary, .ghost {
+      min-height: 40px;
+      border: 0;
+      border-radius: 7px;
+      padding: 0 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .plan-card button { background: #eef3ff; color: var(--blue); }
+    .plan-card.done { border-color: rgba(34,160,107,.45); background: #f0fbf6; }
+    .plan-card.done button { color: #fff; background: var(--green); }
+
+    .timer {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .ring {
+      width: 126px;
+      height: 126px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) var(--progress), #e7edf2 0);
+    }
+    .ring-inner {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .primary { color: #fff; background: var(--ink); }
+    .ghost { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .share-card {
+      padding: 18px;
+      border-radius: 8px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(23,33,43,.96), rgba(33,87,255,.88)),
+        var(--ink);
+    }
+    .share-card h3 { font-size: 24px; }
+    .share-card p { color: rgba(255,255,255,.8); }
+    .share-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .share-stats div {
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 7px;
+      background: rgba(255,255,255,.08);
+    }
+    .share-stats b { display: block; font-size: 20px; }
+    .share-stats span { font-size: 11px; color: rgba(255,255,255,.74); }
+
+    .source-list { display: grid; gap: 10px; }
+    .source-list a { color: var(--blue); text-decoration: none; font-weight: 800; }
+    .source-list li { color: var(--muted); line-height: 1.5; font-size: 13px; margin-bottom: 8px; }
+
+    .sticky-cta {
+      position: sticky;
+      bottom: 0;
+      z-index: 18;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      background: rgba(247,250,251,.9);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .sticky-cta a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 900;
+    }
+    .sticky-cta a:first-child { color: #fff; background: var(--blue); }
+    .sticky-cta a:last-child { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      z-index: 40;
+      width: min(420px, calc(100vw - 28px));
+      transform: translate(-50%, 20px);
+      padding: 12px 14px;
+      color: #fff;
+      border-radius: 8px;
+      background: rgba(23,33,43,.94);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      font-size: 14px;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 420px) {
+      section { padding-left: 14px; padding-right: 14px; }
+      .hero-grid, .timer, .split { grid-template-columns: 1fr; }
+      .data-strip { grid-template-columns: 1fr 1fr; }
+      .plan-card { grid-template-columns: 40px 1fr; }
+      .plan-card button { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="mark">N</span><span>颈椎守护计划</span></div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#data" title="数据">#</a>
+        <a href="#test" title="自测">?</a>
+        <a href="#plan" title="计划">✓</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">科学自测 · 智能评估 · 定制计划</div>
+        <h1>别让手机<br><span>压弯颈椎</span></h1>
+        <p class="hero-copy">这不是“少玩手机”四个字能解决的问题。把看不见的颈椎压力、久坐风险和日常动作变成可触摸的互动，让大众先意识到，再愿意改变。</p>
+        <div class="hero-grid">
+          <div class="metric">
+            <strong id="heroForce">60lb</strong>
+            <small>头部前倾 60° 时，颈椎承受的等效压力约等于一名小学生书包的数倍重量。</small>
+          </div>
+          <div class="metric">
+            <strong>+82%</strong>
+            <small>一项系统综述中，手机使用是屏幕型久坐行为里与颈痛关联最强的一类。</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-scene" aria-label="低头看手机的颈椎受力插画">
+        <svg class="person-svg" viewBox="0 0 420 230" role="img">
+          <defs>
+            <linearGradient id="shirt" x1="0" x2="1">
+              <stop offset="0" stop-color="#2157ff"/>
+              <stop offset="1" stop-color="#00b8d9"/>
+            </linearGradient>
+          </defs>
+          <path d="M74 200c30-43 70-63 119-63h24c52 0 92 21 122 63" fill="url(#shirt)" opacity=".95"/>
+          <path d="M176 135c11 13 40 13 52 0l8 45h-68z" fill="#f0c8a8"/>
+          <path d="M184 139c12 7 30 7 43 0" fill="none" stroke="#c99372" stroke-width="5" stroke-linecap="round"/>
+          <g class="head" id="headSvg">
+            <path d="M156 71c7-35 37-54 71-46 34 8 53 40 45 75-8 34-40 52-74 44-34-7-49-38-42-73z" fill="#f0c8a8"/>
+            <path d="M160 72c8-36 40-55 75-43 15 5 27 14 36 28-19-6-35-3-48 9-13 11-31 15-63 6z" fill="#17212b"/>
+            <circle cx="249" cy="89" r="4" fill="#17212b"/>
+            <path d="M246 111c10 5 21 5 31-1" fill="none" stroke="#8b5d4c" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g class="phone">
+            <rect x="286" y="137" width="56" height="86" rx="9" fill="#17212b"/>
+            <rect x="292" y="146" width="44" height="66" rx="5" fill="#dff7ec"/>
+            <path d="M300 161h27M300 174h22M300 187h30" stroke="#22a06b" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path id="stressArc" d="M248 45c50 24 78 62 86 113" fill="none" stroke="#e5484d" stroke-width="7" stroke-linecap="round" stroke-dasharray="9 12"/>
+        </svg>
+        <div class="pulse-line"></div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="section-head">
+        <div class="kicker">01 · 看见压力</div>
+        <h2>低头角度越大，颈椎“背”的重量越重</h2>
+        <p>拖动滑块，模拟你刷短视频、回消息、写作业时常见的低头角度。这里的受力数据来自 Hansraj 2014 年关于头部姿势与颈椎受力的研究。</p>
+      </div>
+      <div class="panel slider-wrap">
+        <label for="angleRange"><strong>低头角度</strong></label>
+        <input id="angleRange" type="range" min="0" max="60" value="35" step="1" />
+        <div class="angle-readout">
+          <div>
+            <div class="big-num"><span id="angleValue">35</span><span class="unit">°</span></div>
+            <p>你现在的模拟低头角度</p>
+          </div>
+          <div>
+            <div class="big-num"><span id="forceValue">43</span><span class="unit">lb</span></div>
+            <p>约 <span id="forceKg">19.5</span> kg 等效压力</p>
+          </div>
+        </div>
+        <div class="force-bars" aria-label="角度与受力对照">
+          <div class="bar-row"><span>0°</span><div class="bar"><i style="--w:20%;--c:var(--green)"></i></div><b>10-12lb</b></div>
+          <div class="bar-row"><span>15°</span><div class="bar"><i style="--w:45%;--c:var(--cyan)"></i></div><b>27lb</b></div>
+          <div class="bar-row"><span>30°</span><div class="bar"><i style="--w:67%;--c:var(--yellow)"></i></div><b>40lb</b></div>
+          <div class="bar-row"><span>45°</span><div class="bar"><i style="--w:82%;--c:var(--red)"></i></div><b>49lb</b></div>
+          <div class="bar-row"><span>60°</span><div class="bar"><i style="--w:100%;--c:var(--red)"></i></div><b>60lb</b></div>
+        </div>
+      </div>
+
+      <div class="data-strip">
+        <div class="data"><b>203M</b><span>GBD 2021 估计，2020 年全球约 2.03 亿人受颈痛影响。</span></div>
+        <div class="data"><b>269M</b><span>同一研究预测，到 2050 年颈痛人数可能增至约 2.69 亿。</span></div>
+        <div class="data"><b>31%</b><span>WHO：全球成人约 31% 没达到推荐身体活动水平。</span></div>
+        <div class="data"><b>80%</b><span>WHO：全球青少年约 80% 没达到推荐身体活动水平。</span></div>
+      </div>
+    </section>
+
+    <section id="test">
+      <div class="section-head">
+        <div class="kicker">02 · 30 秒自测</div>
+        <h2>不是恐吓，是把风险翻译成行动</h2>
+        <p>选择最接近你的日常状态，系统会生成一个可解释的风险分数。它不是医学诊断，而是帮助用户发现需要调整的行为入口。</p>
+      </div>
+      <div class="panel quiz" id="quiz">
+        <div class="q">
+          <label>每天低头看手机/平板大约多久？</label>
+          <div class="seg">
+            <label><input type="radio" name="phone" value="8" checked><span>少于 2h</span></label>
+            <label><input type="radio" name="phone" value="18"><span>2-6h</span></label>
+            <label><input type="radio" name="phone" value="30"><span>超过 6h</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <label>最近一周肩颈酸痛频率？</label>
+          <div class="seg">
+            <label><input type="radio" name="pain" value="4" checked><span>偶尔</span></label>
+            <label><input type="radio" name="pain" value="18"><span>经常</span></label>
+            <label><input type="radio" name="pain" value="30"><span>每天</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <label>刷手机时，屏幕通常在哪里？</label>
+          <div class="seg">
+            <label><input type="radio" name="height" value="3" checked><span>接近视线</span></label>
+            <label><input type="radio" name="height" value="14"><span>胸口附近</span></label>
+            <label><input type="radio" name="height" value="25"><span>腿上/桌下</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <label>你会不会每 30-40 分钟起身或活动？</label>
+          <div class="seg">
+            <label><input type="radio" name="break" value="0" checked><span>会</span></label>
+            <label><input type="radio" name="break" value="10"><span>偶尔</span></label>
+            <label><input type="radio" name="break" value="18"><span>很少</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-card" id="riskCard">
+        <div class="risk-top">
+          <div>
+            <div class="risk-score"><span id="riskScore">15</span></div>
+            <p>颈椎行为风险分</p>
+          </div>
+          <div class="risk-level" id="riskLevel">轻度提醒</div>
+        </div>
+        <div class="meter"><i id="riskMeter"></i></div>
+        <p id="riskAdvice">你的主要问题不是时间，而是低头角度。先从“把手机抬高到视线附近”开始。</p>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="section-head">
+        <div class="kicker">03 · 定制计划</div>
+        <h2>把知识变成 7 天可执行任务</h2>
+        <p>传播重点不是讲完，而是让用户完成一次微小改变。每张卡都对应一个可打卡动作，适合做 H5 分享链路。</p>
+      </div>
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">04 · 趣味互动</div>
+        <h2>抬头 30 秒挑战</h2>
+        <p>把“现在就动一下”做成轻量仪式感。课堂展示时，可以让观众一起点开始，形成现场参与。</p>
+      </div>
+      <div class="panel timer">
+        <div class="ring" id="ring" style="--progress:0%">
+          <div class="ring-inner"><span id="seconds">30</span>s</div>
+        </div>
+        <div>
+          <h3 id="timerTitle">下巴微收，肩膀向后，眼睛看远处</h3>
+          <p id="timerText">完成后系统会给你的分享卡增加一次“已行动”记录。</p>
+          <div class="actions">
+            <button class="primary" id="startTimer">开始</button>
+            <button class="ghost" id="resetTimer">重置</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="share-card">
+        <h3>我的颈椎守护卡</h3>
+        <p>适合作为 H5 最后一屏，生成用户专属海报并引导二次传播。</p>
+        <div class="share-stats">
+          <div><b id="shareRisk">15</b><span>风险分</span></div>
+          <div><b id="shareDone">0/7</b><span>计划完成</span></div>
+          <div><b id="shareAction">0</b><span>抬头挑战</span></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="copySummary">复制文案</button>
+          <button class="ghost" id="resetAll">重新自测</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">资料来源</div>
+        <h2>页面引用的数据</h2>
+      </div>
+      <ol class="source-list">
+        <li>Hansraj KK. <a href="https://surgicaltechnology.com/25-Neuro-and-Spine-Surgery.htm" target="_blank" rel="noreferrer">Assessment of Stresses in the Cervical Spine Caused by Posture and Position of the Head</a>, Surgical Technology International, 2014. 页面列出该研究与 PMID: 25393825。</li>
+        <li>WHO. <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noreferrer">Physical activity fact sheet</a>, 2024。用于 31% 成人、80% 青少年身体活动不足，以及久坐行为风险说明。</li>
+        <li>The Lancet Rheumatology. Global, regional, and national burden of neck pain, 1990-2020, and projections to 2050: a systematic analysis of the Global Burden of Disease Study 2021, 2024。用于全球颈痛人数与 2050 预测。</li>
+        <li>The Washington Post 对 BMC Public Health 系统综述的报道：25 项研究、超过 43,000 名参与者、13 个国家；手机使用与颈痛可能性 +82%，电脑使用 +23%，每天久坐超过 6 小时 +88%。</li>
+      </ol>
+    </section>
+
+    <div class="sticky-cta">
+      <a href="#test">开始自测</a>
+      <a href="#plan">查看计划</a>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">已更新</div>
+
+  <script>
+    const forcePoints = [
+      [0, 11], [15, 27], [30, 40], [45, 49], [60, 60]
+    ];
+
+    const angleRange = document.querySelector("#angleRange");
+    const angleValue = document.querySelector("#angleValue");
+    const forceValue = document.querySelector("#forceValue");
+    const forceKg = document.querySelector("#forceKg");
+    const headSvg = document.querySelector("#headSvg");
+    const heroForce = document.querySelector("#heroForce");
+
+    const riskScore = document.querySelector("#riskScore");
+    const riskLevel = document.querySelector("#riskLevel");
+    const riskAdvice = document.querySelector("#riskAdvice");
+    const riskMeter = document.querySelector("#riskMeter");
+    const riskCard = document.querySelector("#riskCard");
+    const shareRisk = document.querySelector("#shareRisk");
+    const shareDone = document.querySelector("#shareDone");
+    const shareAction = document.querySelector("#shareAction");
+    const toast = document.querySelector("#toast");
+
+    const plans = [
+      ["D1", "手机抬高", "连续 3 次把手机抬到视线附近再回复消息。"],
+      ["D2", "30 分钟断点", "学习或办公每 30-40 分钟起身 1 次。"],
+      ["D3", "下巴微收", "做 3 组下巴回收，每组 8 次，动作慢一点。"],
+      ["D4", "肩胛后夹", "肩胛骨向后向下夹 10 秒，重复 5 次。"],
+      ["D5", "屏幕重排", "把常用设备放到眼平线附近，减少桌下低头。"],
+      ["D6", "睡前减负", "睡前 20 分钟停止低头刷屏，换成听音频。"],
+      ["D7", "复盘分享", "记录本周最有效的一个动作，生成守护卡。"]
+    ];
+
+    let completed = new Set();
+    let actionCount = 0;
+    let timer = null;
+    let secondsLeft = 30;
+
+    function interpolateForce(angle) {
+      for (let i = 0; i < forcePoints.length - 1; i++) {
+        const [a1, f1] = forcePoints[i];
+        const [a2, f2] = forcePoints[i + 1];
+        if (angle >= a1 && angle <= a2) {
+          const t = (angle - a1) / (a2 - a1);
+          return Math.round(f1 + (f2 - f1) * t);
+        }
+      }
+      return 60;
+    }
+
+    function updateAngle() {
+      const angle = Number(angleRange.value);
+      const force = interpolateForce(angle);
+      angleValue.textContent = angle;
+      forceValue.textContent = force;
+      forceKg.textContent = (force * 0.453592).toFixed(1);
+      heroForce.textContent = force + "lb";
+      headSvg.style.transform = `rotate(${angle * 0.55}deg)`;
+    }
+
+    function getRisk() {
+      const fields = ["phone", "pain", "height", "break"];
+      const base = fields.reduce((sum, name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return sum + Number(checked.value);
+      }, 0);
+      const angleBonus = Math.round(Number(angleRange.value) / 60 * 17);
+      return Math.min(100, base + angleBonus);
+    }
+
+    function updateRisk() {
+      const score = getRisk();
+      riskScore.textContent = score;
+      shareRisk.textContent = score;
+      riskMeter.style.width = `${score}%`;
+
+      let level = "轻度提醒";
+      let advice = "你的主要问题不是时间，而是低头角度。先从“把手机抬高到视线附近”开始。";
+      let bg = "linear-gradient(135deg, var(--green), var(--blue))";
+      if (score >= 70) {
+        level = "高风险行为";
+        advice = "建议优先减少连续低头时长：设置 30 分钟断点，并观察是否有持续疼痛、麻木或头晕。明显不适应及时就医。";
+        bg = "linear-gradient(135deg, var(--red), #7a2cff)";
+      } else if (score >= 42) {
+        level = "中度预警";
+        advice = "你已经有较明显的久坐或低头习惯。先做 7 天微计划，把屏幕高度、休息频率和肩颈活动一起调整。";
+        bg = "linear-gradient(135deg, var(--yellow), var(--blue))";
+      }
+      riskLevel.textContent = level;
+      riskAdvice.textContent = advice;
+      riskCard.style.background = bg;
+      renderPlans(score);
+    }
+
+    function renderPlans(score = getRisk()) {
+      const grid = document.querySelector("#planGrid");
+      const focus = score >= 70 ? "今天优先做" : score >= 42 ? "建议完成" : "轻量打卡";
+      grid.innerHTML = plans.map((item, index) => {
+        const done = completed.has(index);
+        return `
+          <div class="plan-card ${done ? "done" : ""}">
+            <div class="day">${item[0]}</div>
+            <div>
+              <h3>${item[1]}</h3>
+              <p>${item[2]}</p>
+            </div>
+            <button data-day="${index}">${done ? "已完成" : focus}</button>
+          </div>
+        `;
+      }).join("");
+      grid.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          completed.add(Number(button.dataset.day));
+          shareDone.textContent = `${completed.size}/7`;
+          renderPlans();
+          showToast("打卡成功，守护卡已更新");
+        });
+      });
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function setTimerView() {
+      document.querySelector("#seconds").textContent = secondsLeft;
+      const progress = ((30 - secondsLeft) / 30) * 100;
+      document.querySelector("#ring").style.setProperty("--progress", `${progress}%`);
+    }
+
+    document.querySelector("#startTimer").addEventListener("click", () => {
+      if (timer) return;
+      document.querySelector("#timerTitle").textContent = "保持抬头，慢慢呼吸";
+      timer = setInterval(() => {
+        secondsLeft -= 1;
+        setTimerView();
+        if (secondsLeft <= 0) {
+          clearInterval(timer);
+          timer = null;
+          actionCount += 1;
+          shareAction.textContent = actionCount;
+          document.querySelector("#timerTitle").textContent = "完成一次抬头挑战";
+          document.querySelector("#timerText").textContent = "很好，把这个动作变成刷手机前后的固定习惯。";
+          showToast("挑战完成，行动次数 +1");
+        }
+      }, 1000);
+    });
+
+    document.querySelector("#resetTimer").addEventListener("click", () => {
+      clearInterval(timer);
+      timer = null;
+      secondsLeft = 30;
+      document.querySelector("#timerTitle").textContent = "下巴微收，肩膀向后，眼睛看远处";
+      document.querySelector("#timerText").textContent = "完成后系统会给你的分享卡增加一次“已行动”记录。";
+      setTimerView();
+    });
+
+    document.querySelector("#copySummary").addEventListener("click", async () => {
+      const text = `我的颈椎守护计划：风险分 ${shareRisk.textContent}，7 天计划完成 ${shareDone.textContent}，已完成 ${shareAction.textContent} 次抬头挑战。`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("分享文案已复制");
+      } catch {
+        showToast(text);
+      }
+    });
+
+    document.querySelector("#resetAll").addEventListener("click", () => {
+      completed = new Set();
+      actionCount = 0;
+      shareAction.textContent = "0";
+      shareDone.textContent = "0/7";
+      renderPlans();
+      showToast("已重置，可以重新自测");
+    });
+
+    angleRange.addEventListener("input", () => {
+      updateAngle();
+      updateRisk();
+    });
+    document.querySelectorAll("#quiz input").forEach(input => {
+      input.addEventListener("change", updateRisk);
+    });
+
+    updateAngle();
+    updateRisk();
+    renderPlans();
+  </script>
+</body>
+</html>
